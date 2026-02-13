@@ -1,0 +1,279 @@
+@model TaskMaster.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    :root {
+        --dark-bg: #0a0a0a;
+        --dark-card: #1a1a1a;
+        --dark-input: #242424;
+        --dark-border: #2a2a2a;
+        --text-primary: #ffffff;
+        --text-secondary: #a0a0a0;
+        --accent-primary: #4a9eff;
+        --accent-purple: #8b5cf6;
+        --accent-danger: #ef4444;
+    }
+
+    body {
+        background-color: var(--dark-bg);
+        color: var(--text-primary);
+    }
+
+    .auth-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 90vh;
+        padding: 2rem;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .auth-card {
+        background-color: var(--dark-card);
+        border: 1px solid var(--dark-border);
+        border-radius: 24px;
+        padding: 3rem;
+        max-width: 450px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        animation: slideUp 0.8s ease-out 0.2s both;
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .auth-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .auth-subtitle {
+        color: var(--text-secondary);
+        font-size: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+        animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .form-group:nth-child(2) { animation-delay: 0.4s; }
+    .form-group:nth-child(3) { animation-delay: 0.5s; }
+    .form-group:nth-child(4) { animation-delay: 0.6s; }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        padding-left: 45px;
+        background-color: var(--dark-input);
+        border: 2px solid var(--dark-border);
+        border-radius: 12px;
+        color: var(--text-primary);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+        background-color: #2a2a2a;
+        box-shadow: 0 0 0 4px rgba(74, 158, 255, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .form-input:hover {
+        border-color: #3a3a3a;
+    }
+
+    .form-input::placeholder {
+        color: var(--text-secondary);
+    }
+
+    .icon-input {
+        position: relative;
+    }
+
+    .icon-input svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        fill: var(--text-secondary);
+        pointer-events: none;
+    }
+
+    .btn-auth {
+        width: 100%;
+        padding: 14px 24px;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(74, 158, 255, 0.4);
+        margin-top: 1rem;
+        animation: fadeInUp 0.6s ease-out 0.7s both;
+    }
+
+    .btn-auth:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(74, 158, 255, 0.5);
+    }
+
+    .btn-auth:active {
+        transform: translateY(-1px);
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--dark-border);
+        color: var(--text-secondary);
+        animation: fadeIn 0.8s ease-out 0.8s both;
+    }
+
+    .auth-footer a {
+        color: var(--accent-primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .auth-footer a:hover {
+        color: var(--accent-purple);
+    }
+
+    .validation-summary {
+        background-color: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-danger);
+    }
+
+    @@media (max-width: 768px) {
+        .auth-card {
+            padding: 2rem;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+        }
+
+        .auth-container {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>✨ Create Account</h1>
+            <p class="auth-subtitle">Join TaskMaster and boost your productivity</p>
+        </div>
+
+        <div asp-validation-summary="All" class="validation-summary"></div>
+
+        <form method="post" asp-action="Register">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label class="form-label" asp-for="Email">Email Address</label>
+                <div class="icon-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16">
+                        <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
+                    </svg>
+                    <input asp-for="Email" class="form-input" placeholder="you@example.com" />
+                </div>
+                <span asp-validation-for="Email" style="color: var(--accent-danger); font-size: 0.85rem;"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" asp-for="Password">Password</label>
+                <div class="icon-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16">
+                        <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/>
+                    </svg>
+                    <input asp-for="Password" class="form-input" placeholder="Minimum 6 characters" />
+                </div>
+                <span asp-validation-for="Password" style="color: var(--accent-danger); font-size: 0.85rem;"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" asp-for="ConfirmPassword">Confirm Password</label>
+                <div class="icon-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16">
+                        <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/>
+                    </svg>
+                    <input asp-for="ConfirmPassword" class="form-input" placeholder="Re-enter password" />
+                </div>
+                <span asp-validation-for="ConfirmPassword" style="color: var(--accent-danger); font-size: 0.85rem;"></span>
+            </div>
+
+            <button type="submit" class="btn-auth">
+                🚀 Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="/Account/Login">Sign in</a>
+        </div>
+    </div>
+</div>

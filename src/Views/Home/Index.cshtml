@@ -1,0 +1,187 @@
+﻿@* @using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<header>
+    <nav class="navbar navbar-expand-sm navbar-dark">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="/">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" style="vertical-align: -5px; margin-right: 8px;" viewBox="0 0 16 16">
+                    <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                    <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                </svg>
+                TaskMaster
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/About">About Me</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <!-- User is logged in - show My Tasks and Logout -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Tasks" style="background: linear-gradient(135deg, #4a9eff, #8b5cf6); padding: 8px 20px; border-radius: 20px; color: white !important; margin-right: 10px;">
+                                📋 My Tasks
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" style="color: #4a9eff !important;">
+                                ✅ LOGGED IN as: @(User.Identity?.Name ?? "User")
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" style="background-color: #1a1a1a; border: 1px solid #2a2a2a;">
+                                <li>
+                                    <form method="post" action="/Account/Logout">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dropdown-item" style="background: none; border: none; color: #ef4444; cursor: pointer; width: 100%; text-align: left; padding: 8px 16px;">
+                                            🚪 Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <!-- User is NOT logged in - show Login and Register -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Login" style="border: 2px solid #4a9eff; padding: 8px 20px; border-radius: 20px; color: #4a9eff !important; margin-right: 10px;">
+                                🔓 Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Register" style="background: linear-gradient(135deg, #4a9eff, #8b5cf6); padding: 8px 20px; border-radius: 20px; color: white !important;">
+                                ✨ Register
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header> *@
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    :root {
+        --dark-bg: #0a0a0a;
+        --dark-card: #1a1a1a;
+        --text-primary: #ffffff;
+        --text-secondary: #a0a0a0;
+        --accent-primary: #4a9eff;
+        --accent-purple: #8b5cf6;
+        --accent-success: #10b981;
+    }
+
+    body {
+        background-color: var(--dark-bg);
+        color: var(--text-primary);
+        overflow-x: hidden;
+    }
+
+    .hero-section {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding: 2rem;
+    }
+
+    .animated-bg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+
+    .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(74, 158, 255, 0.1), rgba(139, 92, 246, 0.1));
+        animation: float 20s infinite ease-in-out;
+    }
+
+    .circle1 {
+        width: 300px;
+        height: 300px;
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .circle2 {
+        width: 200px;
+        height: 200px;
+        top: 60%;
+        right: 15%;
+        animation-delay: 3s;
+    }
+
+    .circle3 {
+        width: 150px;
+        height: 150px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: 6s;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0) scale(1);
+            opacity: 0.3;
+        }
+        50% {
+            transform: translateY(-50px) scale(1.1);
+            opacity: 0.5;
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1.5rem;
+        animation: slideDown 1s ease-out 0.3s both;
+    }
+
+    @@keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        to {
+            opacity: 1;
+            transform
